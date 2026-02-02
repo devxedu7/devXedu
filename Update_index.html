@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maintenance | DevXEdu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Orbitron',sans-serif}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at top,#1b1f4a,#070b1e 65%,#02030a);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* BACKGROUND GLOW */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  background:
+    radial-gradient(circle at 30% 30%,#7f5cff33,transparent 40%),
+    radial-gradient(circle at 70% 70%,#00c6ff33,transparent 40%);
+  animation:floatBg 20s linear infinite;
+  z-index:-1;
+}
+@keyframes floatBg{
+  to{transform:translateX(-40%) rotate(8deg)}
+}
+
+/* BOX */
+.box{
+  width:90%;
+  max-width:380px;
+  background:linear-gradient(160deg,#0d1030,#05061a);
+  border-radius:22px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 0 40px #000;
+  border:1px solid transparent;
+  border-image:linear-gradient(90deg,#00c6ff,#7f5cff) 1;
+}
+
+/* ICON + LOADER */
+.icon-wrap{
+  width:74px;
+  height:74px;
+  border-radius:50%;
+  margin:0 auto 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#00c6ff,#7f5cff);
+  color:#000;
+  font-size:30px;
+  box-shadow:0 0 30px #7f5cff;
+}
+.loader{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:3px solid #ffffff33;
+  border-top:3px solid #00c6ff;
+  margin:14px auto 0;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TEXT */
+h1{
+  font-size:20px;
+  margin-top:10px;
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+p{
+  font-size:12px;
+  line-height:1.7;
+  opacity:.85;
+  margin-top:12px;
+}
+
+/* TAGS */
+.tags{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+.tag{
+  padding:5px 12px;
+  border-radius:14px;
+  font-size:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid #7f5cff55;
+  color:#7f5cff;
+}
+
+/* CONTACT */
+.contact{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:20px;
+}
+.contact a{
+  font-size:12px;
+  text-decoration:none;
+  padding:7px 14px;
+  border-radius:12px;
+  border:1px solid #7f5cff55;
+  color:#e6e6ff;
+  transition:.3s;
+}
+.contact a:hover{
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);
+  color:#000;
+  box-shadow:0 0 20px #7f5cff;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:22px;
+  font-size:10px;
+  letter-spacing:2px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="icon-wrap">🚧</div>
+
+  <h1>Under Maintenance</h1>
+  <p>
+    DevXEdu par kuch important updates chal rahe hain.<br>
+    Service thodi der ke liye band hai.<br>
+    Please kuch time baad wapas aaye.
+  </p>
+
+  <div class="loader"></div>
+
+  <div class="tags">
+    <div class="tag">EDUCATION</div>
+    <div class="tag">FREE</div>
+    <div class="tag">NO SELL</div>
+    <div class="tag">INDIA 🇮🇳</div>
+  </div>
+
+  <div class="contact">
+    <a href="https://whatsapp.com/channel/0029Vb5uNiW8F2pGPTvrY33Z">WhatsApp</a>
+    <a href="https://t.me/+dBmZq2i5NbI3YTFl">Telegram</a>
+  </div>
+
+  <div class="footer">
+    © DEVXEDU • POWERED FOR INDIA
+  </div>
+</div>
+
+</body>
+</html>
