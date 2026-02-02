@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevXEdu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif}
+body{
+  background:radial-gradient(circle at top,#0f2027,#000814 60%,#000);
+  color:#e6e6ff;overflow-x:hidden
+}
+
+/* ===== SPLASH ===== */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#020024,#090979,#020024);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:fadeOut 1.2s ease forwards;animation-delay:3.2s
+}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+.splash-logo{
+  font-size:10vw;font-weight:800;
+  background:linear-gradient(90deg,#00c6ff,#7f5cff,#00c6ff);
+  -webkit-background-clip:text;color:transparent
+}
+.loader{
+  width:60px;height:60px;border-radius:50%;
+  border:4px solid #ffffff22;
+  border-top:4px solid #7f5cff;
+  margin-top:25px;
+  animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.splash-sub{letter-spacing:4px;margin-top:12px;opacity:.85}
+
+/* ===== BACKGROUND ===== */
+body::before{
+  content:"";position:fixed;inset:-50%;
+  background:
+    radial-gradient(circle at 30% 30%,#7f5cff33,transparent 40%),
+    radial-gradient(circle at 70% 70%,#00c6ff33,transparent 40%),
+    repeating-linear-gradient(135deg,#050510 0,#050510 40px,#02020a 40px,#02020a 80px);
+  animation:bgMove 40s linear infinite;z-index:-1
+}
+@keyframes bgMove{to{transform:translateX(-50%) rotate(10deg)}}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  backdrop-filter:blur(12px);
+  background:rgba(0,0,20,.75);
+  border-bottom:1px solid #7f5cff55
+}
+.menu span{display:block;width:28px;height:3px;margin:6px 0;background:#7f5cff}
+.brand{flex:1;text-align:center;font-size:13px;letter-spacing:3px}
+
+/* ===== HERO ===== */
+.hero-info{text-align:center;padding:60px 20px}
+.hero-info h1{
+  font-size:clamp(2rem,6vw,3.2rem);
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);
+  -webkit-background-clip:text;color:transparent
+}
+.hero-info p{max-width:620px;margin:14px auto 30px;opacity:.85}
+.stats{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+.stat{
+  padding:16px 26px;border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid #7f5cff55
+}
+
+/* ===== COMMON ===== */
+.section-title{text-align:center;margin:50px 0 20px;letter-spacing:4px}
+.ribbon-card{
+  background:linear-gradient(145deg,#0b0b2a,#02020f);
+  border:1px solid transparent;
+  border-image:linear-gradient(90deg,#00c6ff,#7f5cff) 1;
+  padding:16px;border-radius:18px;
+  text-align:center;
+  transition:.4s
+}
+.ribbon-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 0 35px #7f5cff
+}
+
+/* ===== ABOUT ===== */
+.about{text-align:center;padding:10px 20px}
+.profile-img{
+  width:130px;height:130px;border-radius:50%;
+  border:3px solid #7f5cff;
+  box-shadow:0 0 35px #7f5cff
+}
+.about-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:18px;margin-top:20px
+}
+
+/* ===== SKILLS ===== */
+.skills-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:18px;padding:0 20px
+}
+
+/* ===== APPS ===== */
+.apps-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;padding:25px
+}
+.card{position:relative}
+.icon{
+  width:90px;height:90px;border-radius:22px;
+  margin:12px auto;
+  box-shadow:0 0 30px #7f5cff55
+}
+.badge{
+  position:absolute;top:12px;right:-32px;
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);
+  color:#000;font-size:10px;
+  padding:6px 38px;transform:rotate(45deg)
+}
+.meta{font-size:12px;opacity:.85;margin:6px 0}
+.buttons{display:flex;gap:10px}
+.buttons a{
+  flex:1;padding:9px;border-radius:12px;
+  font-size:12px;font-weight:bold;text-decoration:none
+}
+.download{
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);color:#000
+}
+.study{
+  border:1px solid #7f5cff;color:#7f5cff
+}
+
+/* ===== SOCIAL ===== */
+.socials{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:18px;padding:20px
+}
+.social-card{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px;border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid #7f5cff55;
+  color:#e6e6ff;text-decoration:none
+}
+.social-card:hover{
+  background:linear-gradient(90deg,#00c6ff,#7f5cff);
+  color:#000
+}
+
+footer{text-align:center;padding:22px;font-size:12px;opacity:.7}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">DevXEdu</div>
+  <div class="loader"></div>
+  <div class="splash-sub">LOADING PREMIUM EDUCATION</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="menu"><span></span><span></span><span></span></div>
+  <div class="brand">DevXEdu – All Institute Under One Universe</div>
+  <div style="width:30px"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero-info">
+  <h1>Ultimate Learning Platform</h1>
+  <h1>Free For Everyone</h1>
+  <p>All premium Indian education apps at one place.</p>
+  <div class="stats">
+    <div class="stat">22<br>Premium Apps</div>
+    <div class="stat">20K+<br>Users</div>
+    <div class="stat">24/7<br>Support</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<h3 class="section-title">About Developer</h3>
+<div class="about">
+  <img class="profile-img" src="https://raw.githubusercontent.com/MADXROHIT/APP-STORE-MADXROHIT-/1608433c03fe7040cfe5a2bcb33177d831497689/ROHIT_image.png">
+  <h2>DevXEdu</h2>
+  <div class="about-grid">
+    <div class="ribbon-card">🎓 Class 12th (PCMB)</div>
+    <div class="ribbon-card">📍 Bihar, India</div>
+    <div class="ribbon-card">🚀 Founder – DevXEdu</div>
+    <div class="ribbon-card">💻 Developer & Designer</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<h3 class="section-title">Skills</h3>
+<div class="skills-grid">
+  <div class="ribbon-card">HTML</div>
+  <div class="ribbon-card">CSS</div>
+  <div class="ribbon-card">JavaScript</div>
+  <div class="ribbon-card">UI / UX</div>
+  <div class="ribbon-card">App Development</div>
+  <div class="ribbon-card">Python</div>
+  <div class="ribbon-card">Learning Everyday 😎</div>
+</div>
+
+<!-- APPS -->
+<h3 class="section-title">Premium Apps</h3>
+<div id="appList" class="apps-grid"></div>
+
+<!-- SOCIAL -->
+<h3 class="section-title">Connect With Us</h3>
+<div class="socials">
+  <a class="social-card" href="https://whatsapp.com/channel/0029VakDgLmBA1f6TRykhY0E" target="_blank">WhatsApp</a>
+  <a class="social-card" href="https://t.me/+dBmZq2i5NbI3YTFl" target="_blank">Telegram</a>
+</div>
+
+<footer>© DevXEdu | Premium Free Education For India 🇮🇳</footer>
+
+<script>
+const studyLink="https://whatsapp.com/channel/0029VaoR6zDG8l5720JUZf1T";
+const apps=[
+["Selection Way","https://www.selectionway.com/next_images/logo.png","https://github.com/MADXROHIT/APP-STORE-MADXROHIT-/raw/refs/heads/main/Selection%20way%20(4)%20(1).apk"],
+["Careerwill","https://play-lh.googleusercontent.com/kEa-ftsB33wVBeS3EDFZHlDN3FMKTEJ8KgBDz39WspreIt7QD07Hy4SAbUPDWXl1Li96","https://bit.ly/3XIeWWU"],
+["Khan Global Studies","https://play-lh.googleusercontent.com/5qSa-W80s228F02UkN8xCRIBA_3wl_T6jFuNfuKqkpQjHxvIRFeJdGjtlxKUHDVq","https://github.com/MADXROHIT/APP-STORE-MADXROHIT-/raw/main/KGS.apk"],
+["Rojgar With Ankit","https://raw.githubusercontent.com/MADXROHIT/APP-STORE-MADXROHIT-/d41a6db4d142e26535f3fe3e536a7520dee20cae/rwa_image_.png","https://github.com/MADXROHIT/APP-STORE-MADXROHIT-/raw/refs/heads/main/Rojgar%20with%20ankit%20(9).apk"],
+["Unacademy","https://cdn.siasat.com/wp-content/uploads/2022/09/vxvagvw.jpg","https://www.mediafire.com/file/lmlych7r671r6jt/Unacademy+(2).apk/file"],
+["Classplus","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQEjT8JZHzyXVpbK5qD69bPq5MJRp4L59H6adqaYe-Lq9ZHEso0tF6OPY&s=10","https://t.me/madxrohit"]
+];
+
+const list=document.getElementById("appList");
+apps.forEach(app=>{
+  list.innerHTML+=`
+  <div class="ribbon-card card">
+    <div class="badge">PREMIUM</div>
+    <img src="${app[1]}" class="icon">
+    <h3>${app[0]}</h3>
+    <div class="buttons">
+      <a class="download" href="${app[2]}" target="_blank">Download</a>
+      <a class="study" href="${studyLink}" target="_blank">Let's Study</a>
+    </div>
+  </div>`;
+});
+</script>
+
+</body>
+</html>
